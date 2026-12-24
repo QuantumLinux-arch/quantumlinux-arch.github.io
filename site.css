@@ -228,3 +228,35 @@ footer { padding-bottom: 108px; }
   .iso { padding: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Shade y Neuron ---------- */
+.ia-doble{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;margin-bottom:40px}
+.ia-doble .lead{margin-bottom:24px}
+.ia-sub{font-size:clamp(22px,2.2vw,28px);font-weight:800;margin:56px 0 10px}
+.ia-sub+.grid,.ia-sub+.linea,.ia-sub+.frases{margin-top:22px}
+.modelo h3 .num{font:600 13px Inter;color:var(--acc);background:#fff;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:middle}
+.modelo .ms{display:block}
+.modelo .base{display:block;margin-top:14px;font-size:12.5px;font-weight:600;color:var(--acc)}
+.ia-capt{margin-top:40px}
+.ia-capt:not(:has(.col)){grid-template-columns:1fr 1fr}
+.ia-meta{display:flex;gap:16px;align-items:flex-start}
+.ia-meta .ms{margin:2px 0 0}
+.obras .obra{padding:12px;margin:0}
+.obra img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#F6F3EC}
+.obra figcaption{font-size:13.5px;color:var(--mut);padding:12px 4px 2px;font-style:italic}
+.obra figcaption b{display:block;font:700 15.5px Manrope;font-style:normal;color:var(--ink);margin-bottom:4px}
+.frases{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.frase{position:relative;background:var(--card);border-radius:22px;padding:44px 26px 22px;transition:transform .25s}
+.frase:hover{transform:translateY(-3px)}
+.frase::before{content:"\201C";position:absolute;left:22px;top:2px;font:800 64px/1 Manrope;color:var(--az2)}
+.frase p{font:700 19px/1.4 Manrope;color:var(--ink);margin-bottom:10px}
+.frase small{font-size:13px;color:var(--mut);font-weight:600}
+/* la esfera cambia de color como Neuron: lo que siente */
+.orbe{display:inline-block;width:.72em;height:.72em;border-radius:50%;margin-right:14px;vertical-align:.02em;
+ background:radial-gradient(circle at 35% 30%,#fff 0 12%,transparent 40%),var(--emo,#73D9FF);
+ box-shadow:0 0 0 5px color-mix(in srgb,var(--emo,#73D9FF) 25%,transparent),0 0 28px var(--emo,#73D9FF);animation:siente 14s ease-in-out infinite,late 2.6s ease-in-out infinite}
+@property --emo{syntax:"<color>";inherits:false;initial-value:#73D9FF}
+@keyframes siente{0%,100%{--emo:#73D9FF}20%{--emo:#FFC759}40%{--emo:#7380BF}60%{--emo:#FF8CB3}80%{--emo:#9973FF}}
+@keyframes late{50%{transform:scale(1.08)}}
+@media (max-width:920px){.ia-doble,.frases,.ia-capt:not(:has(.col)){grid-template-columns:1fr}.ia-doble{gap:32px}.obras{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.orbe{animation:none}}
